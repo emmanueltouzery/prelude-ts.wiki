@@ -31,4 +31,3 @@ so if the field names you compare with are too generic (like `id`), maybe put
 a marker to disambiguate the type.
 
 But again, `equals` and `hashCode` are not required by prelude.ts, except for `Set` and `Map` keys.
-Just use the *Struct functions if you don't have them, and all will be fine.
