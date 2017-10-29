@@ -1,4 +1,4 @@
-
+```
 > prelude.ts@0.4.0 benchmarks /home/emmanuel/home/prelude.ts
 > tsc && node ./dist/benchmarks/bench.js
 
@@ -292,3 +292,4 @@ n = 10000
 HashMap.filter x 358 ops/sec ±1.32% (88 runs sampled)
 immMap.filter x 293 ops/sec ±4.77% (49 runs sampled)
 Fastest is HashMap.filter
+```
