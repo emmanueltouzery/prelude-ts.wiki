@@ -41,7 +41,6 @@ We say of a 'void' returning function (not operating on values but modifying som
 global state) that it's only side-effecting.
 
 <blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">Mutability increases complexity by adding the dimension of time to all objects.  <br><br>Paraphrasing <a href="https://twitter.com/josevalim?ref_src=twsrc%5Etfw">@josevalim</a> <a href="https://twitter.com/_bikeshed?ref_src=twsrc%5Etfw">@_bikeshed</a></p>&mdash; Mike Piccolo (@mfpiccolo) <a href="https://twitter.com/mfpiccolo/status/715209874964021248?ref_src=twsrc%5Etfw">March 30, 2016</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
 ## Composition, expressions vs statements
 
