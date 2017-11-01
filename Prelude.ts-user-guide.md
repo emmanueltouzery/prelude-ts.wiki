@@ -324,7 +324,7 @@ Real-world example: get the list of days between two dates:
 
 ```typescript
 const dates = Stream.iterate(startDate, d => d.addDays(1))
-    .takeWhile(d => d.isAfter(endDate));
+    .takeWhile(d => d.isBefore(endDate));
 ```
 
 We can also combine streams with Vector zipping, and take advantage of the
