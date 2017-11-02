@@ -242,7 +242,7 @@ Vector.of(1,2,3,4).groupBy(x => x%2)
 // => HashMap.of([0, Vector.of(2,4)],[1, Vector.of(1,3)])
 ```
 
-And it's also possible to build HashMaps directly, for instance
+And it's also possible to build [HashMaps](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/hashmap.html) directly, for instance
 `HashMap.of(["a",1],["b",2])`.
 
 Important methods:
