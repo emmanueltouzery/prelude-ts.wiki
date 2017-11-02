@@ -130,10 +130,10 @@ const representative = customer.getAddress()
 with an interesting (but limited, as all analogies) of [railway-oriented programming](https://fsharpforfunandprofit.com/rop/).
 
 If you have a function which may return a Some or a None:
-![railway #1](rop1.jpg)
+![railway #1](https://raw.githubusercontent.com/wiki/emmanueltouzery/prelude.ts/rop1.png)
 
 Then `map` helps us chain such functions:
-![railway #2](rop2.jpg)
+![railway #2](https://raw.githubusercontent.com/wiki/emmanueltouzery/prelude.ts/rop2.png)
 
 And we get from a two-track input to a two-track output after the `map`.
 
