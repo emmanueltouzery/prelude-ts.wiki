@@ -127,7 +127,7 @@ const representative = customer.getAddress()
 ```
 
 `map` makes otherwise Option technically a Functor, but Scott Wlaschin came up
-with an interesting (but limited, as all analogies) of railway-oriented programming.
+with an interesting (but limited, as all analogies) of [railway-oriented programming](https://fsharpforfunandprofit.com/rop/).
 
 If you have a function which may return a Some or a None:
 ![railway #1](http://emmanueltouzery.github.io/javaslang-presentation/pictures/rop1.jpg)
