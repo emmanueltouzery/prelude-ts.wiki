@@ -117,7 +117,7 @@ The main Option methods are:
 Here's an example:
 
 ```typescript
-// we may no have the address for the customer Customer.getAddress() => Option<Address>
+// we may not have the address for the customer Customer.getAddress() => Option<Address>
 const representative = customer.getAddress()
     // city is always present in the address Address.getCity() => City. => use map
    .map(addr => addr.getCity())
