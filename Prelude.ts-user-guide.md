@@ -87,17 +87,18 @@ The library can be divided in three main parts:
 2. Collection
 3. Core
 
-That is also the way that the [apidoc](http://emmanueltouzery.github.io/prelude.ts/apidoc/globals.html)
+That is also the way that the [apidoc](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/globals.html)
 is organized.
 
 Let's start with the most basic `Control` component: Option.
 
 ## Option
 
-[Option](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/option.html#map)
+[Option](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.html#map)
 expresses the fact that a value may or may not be present. If the value is present,
-we have a `Some`, otherwise we have a `None`. We typically
-use `undefined` for that in javascript; so what's the advantage of Option compared
+we have a [Some](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html),
+otherwise we have a [None](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.none.html).
+We typically use `undefined` for that in javascript; so what's the advantage of Option compared
 to that? The answer is composition and explicitness.
 If we have a value which is `number | undefined` (number or undefined), and we
 have a function which takes a number, we need an `if` or maybe the elvis operator
@@ -105,14 +106,28 @@ have a function which takes a number, we need an `if` or maybe the elvis operato
 unwieldy. But with Option it scales.
 The main Option methods are:
 
-* `Option.of` => build an Option from a value or undefined
-* `Option.none` => build an Option containing no value (same as `Option.of(undefined)`)
-* `Option.getOrUndefined`, `getOrElse`, `getOrThrow` => get the value from the option
-* `Option.map` => applied on an Option, takes a function which transforms the value
-   contained in the option. If the option is empty, it won't get invoked. Otherwise
-   it'll return a new Option containing the value returned by the function.
-* `Option.flatMap` => applied to an Option, takes a function which transforms
-   the value contained in the option, and returns a new option.
+* [Option.of](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.optionstatic.html#of)
+  => build an Option from a value or undefined
+* [Option.none](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.optionstatic.html#none)
+  => build an Option containing no value (same as `Option.of(undefined)`)
+* [Option.getOrUndefined](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#getorundefined),
+  [getOrElse](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#getorelse),
+  [getOrThrow](http://emmanueltouzery.github.io/prelude.ts/prelude.ts/latest/apidoc/classes/option.some.html#getorthrow),
+  [Some.get](file:///home/emmanuel/home/prelude.ts/latest/apidoc/classes/option.some.html#get)
+  => get the value from the option
+* [Option.map](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#map)
+  => applied on an Option, takes a function which transforms the value
+  contained in the option. If the option is empty, it won't get invoked. Otherwise
+  it'll return a new Option containing the value returned by the function.
+* [Option.flatMap](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#flatmap)
+  => applied to an Option, takes a function which transforms
+  the value contained in the option, and returns a new option.
+* [Option.liftA2](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#lifta2)
+  and [Option.liftAp](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#liftap)
+  allow to transform functions operating on basic types to functions operating
+  on option versions of these types.
+* See also [Option.sequence](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#sequence)
+  and [Option.match](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.some.html#match)
 
 Here's an example:
 
@@ -137,9 +152,34 @@ Then `map` helps us chain such functions:
 
 And we get from a two-track input to a two-track output after the `map`.
 
+Most of the methods on `Option` exist on both `Some` and `None`. However, there
+is a method available only on `Some`: [Some.get](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#get).
+There is no equivalent `None.get`. The reason is that when we have `Some`, then
+we know for sure that there is a value. So it's better to use `Some.get` as
+opposed to `Option.getOrThrow` for instance. Both assert that there is a value,
+but with `get`, since you have a `Some`, you have explicitely checked beforehand.
+
+If you use javascript, you can simply call `get()` and you'll get a runtime 
+failure if the object you had was a `None`. If you use typescript though, the
+language can help you. [isSome](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#issome)
+and [isNone](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#isnone)
+are typescript [type guards](https://www.typescriptlang.org/docs/handbook/advanced-types.html#type-guards-and-differentiating-types):
+
+```typescript
+const opt = Option.of(5); // opt is Option<number>
+opt.get(); // <--- compile error: Option.get() does not exist
+opt.getOrThrow(); // <--- works fine
+if (opt.isSome()) {
+    console.log(opt.get()); // <--- works fine, we checked with isSome() so TS knows opt is a Some
+}
+```
+
+Thanks to this, you can consider uses of `getOrThrow` to be dangerous, and if you
+use only `get` and typescript, you have one more guarantee that your code is crash-safe.
+
 ## Vector
 
-The [vector](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/vector.html)
+The [vector](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/vector.html)
 is an array-like general purpose data structure. It is meant however
 to contain a single type of data (only numbers, only strings, only customers,..).
 
@@ -174,6 +214,41 @@ const liRows = indexContent
     .getOrThrow();
 ```
 
+## LinkedList
+
+[LinkedList](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/files/linkedlist.html)
+is a simpler data structure than `Vector`. It is important to understand how it
+works to use it efficiently. Appending in a loop at the end of a linked list is
+a worst-case in terms of performance. `Vector` is a better default if you're unsure
+which to use.
+
+In general, Vector has a better performance than linkedlist, but there is one
+advantage that linkedlist has: it's possible to express that a linked
+list is not empty, that it contains at least one element.
+A LinkedList is either a [EmptyLinkedList](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.emptylinkedlist.html)
+or a [ConsLinkedList](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html).
+If you have a `ConsLinkedList` then you know the list contains at least one element.
+
+That also means that several `ConsLinkedList` methods return a `Some` instead
+of an `Option`, for instance [head](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#head)
+and [last](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#last).
+That enables you to use [Some.get](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.some.html#get)
+instead of [Option.getOrThrow](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.some.html#getorthrow) for instance.
+
+In addition, [LinkedList.isEmpty](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#isempty)
+is a [type guard](https://www.typescriptlang.org/docs/handbook/advanced-types.html#type-guards-and-differentiating-types).
+
+Example:
+
+```typescript
+const list = <LinkedList<number>>LinkedList.of(1,2,3); // since we casted to linkedlist, we don't know if the list is empty or not
+if (!list.isEmpty()) {
+    console.log(list.head().get()); // since we checked for emptiness, we know it's safe to call Some.get()
+}
+
+```
+
+
 # Equality
 
 Javascript doesn't have structural equality, except for primitive types.
@@ -206,14 +281,14 @@ _prelude.ts_ will reject the code at runtime; for instance if you call
 
     Error building a HashSet: element doesn't support true equality: Vector([1])
 
-(this behavior is [customizable](http://emmanueltouzery.github.io/prelude.ts/apidoc/globals.html#setcontractviolationaction)).
+(this behavior is [customizable](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/globals.html#setcontractviolationaction)).
 
 # HashSet
 
 With properly defined equality, we can talk about Sets. Sets are like lists
 which can only hold a single value once (eg `Set(1,2,3)` is possible, but
 `Set(1,1)` is not valid), are unordered and indexed by the elements
-themselves. _Prelude.ts_ offers [HashSet](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/hashset.html)
+themselves. _Prelude.ts_ offers [HashSet](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/hashset.html)
 for that purpose. It is also immutable, and the [HAMT algorithm](http://en.wikipedia.org/wiki/Hash_array_mapped_trie)
 and the fact it's [persistent](https://en.wikipedia.org/wiki/Persistent_data_structure)
 ensures its performance is still adequate.
@@ -242,7 +317,7 @@ Vector.of(1,2,3,4).groupBy(x => x%2)
 // => HashMap.of([0, Vector.of(2,4)],[1, Vector.of(1,3)])
 ```
 
-And it's also possible to build [HashMaps](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/hashmap.html) directly, for instance
+And it's also possible to build [HashMaps](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/hashmap.html) directly, for instance
 `HashMap.of(["a",1],["b",2])`.
 
 Important methods:
@@ -258,8 +333,8 @@ functional programming, so naturally _prelude.ts_ has some helpers related to th
 
 ## Function
 
-It's possible to 'lift' functions into [Function1](http://emmanueltouzery.github.io/prelude.ts/apidoc/interfaces/function1.html),
-[Function2](http://emmanueltouzery.github.io/prelude.ts/apidoc/interfaces/function2.html)
+It's possible to 'lift' functions into [Function1](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function1.html),
+[Function2](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function2.html)
 up to Function5, which gives us some extra helpers. For instance:
 
 ```typescript
@@ -272,12 +347,16 @@ The name `lift1` says we want to lift a function taking one parameter.
 There are more helpers for functions taking more than one parameter, for instance:
 
 ```typescript
-const plus5 = Function.lift2((x,y)=>x+y).curried()(5);
+const plus5 = Function.lift2((x,y)=>x+y).apply1(5);
 plus5(1); // => 6
 ```
 
-Currying changes a function taking two parameters into a function taking one
-parameter returning another function taking one parameter.
+[Partial application](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function2.html#apply1)
+allows you to apply part of the parameters of a function, getting back  a new
+function which will accept the remaining ones. It can be especially helpful when
+using [map](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/vector.html#map),
+[andThen](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function2.html#andthen),
+or other higher-order functions which operate on functions of one parameter.
 
 ## Predicates
 
@@ -291,8 +370,8 @@ check(12); // => true
 check(21); // => false
 ```
 
-we also have [or](http://emmanueltouzery.github.io/prelude.ts/apidoc/interfaces/predicate.html#or)
-and [negate](http://emmanueltouzery.github.io/prelude.ts/apidoc/interfaces/predicate.html#negate).
+we also have [or](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/predicate.html#or)
+and [negate](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/predicate.html#negate).
 
 Finally we also have higher-level functions to build and combine predicates.
 A few examples:
@@ -305,7 +384,7 @@ Vector.of(1,2,3,4,5).filter(Predicates.anyOf(Predicates.equals(5), x=>x<3)) // V
 
 # Infinite streams
 
-The [Stream](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/stream.html)
+The [Stream](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/stream.html)
 class allows to work with possibly infinite lists, which helps produce some data
 which would have to be obtained through messy loops without it.
 
@@ -340,11 +419,11 @@ Vector.of("a","b","c").zip(Stream.iterate(0,x=>x+1))
 ```
 
 Note that this way to get indexes in a list also has a shortcut in _prelude.ts_:
-[Vector.zipWithIndex](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/vector.html#zipwithindex).
+[Vector.zipWithIndex](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/vector.html#zipwithindex).
 
 
 # And more...
 
-Review the [apidocs](http://emmanueltouzery.github.io/prelude.ts/apidoc/globals.html)
-for more, for instance [Either](http://emmanueltouzery.github.io/prelude.ts/apidoc/classes/either.html)
+Review the [apidocs](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/globals.html)
+for more, for instance [Either](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/either.html)
 and more...

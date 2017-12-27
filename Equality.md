@@ -2,8 +2,8 @@
 
 prelude.ts offers some helper functions to implement the `equals` and
 `hashCode` functions for your own objects:
-[fieldsHashCode](http://emmanueltouzery.github.io/prelude.ts/apidoc/globals.html#fieldshashcode)
-and [areEqual](http://emmanueltouzery.github.io/prelude.ts/apidoc/globals.html#areequal).
+[fieldsHashCode](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/globals.html#fieldshashcode)
+and [areEqual](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/globals.html#areequal).
 
 Here is an example of object using these helpers:
 
