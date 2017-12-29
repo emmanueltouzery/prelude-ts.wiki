@@ -119,15 +119,6 @@ The main Option methods are:
   => applied on an Option, takes a function which transforms the value
   contained in the option. If the option is empty, it won't get invoked. Otherwise
   it'll return a new Option containing the value returned by the function.
-* [Option.flatMap](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#flatmap)
-  => applied to an Option, takes a function which transforms
-  the value contained in the option, and returns a new option.
-* [Option.liftA2](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#lifta2)
-  and [Option.liftAp](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#liftap)
-  allow to transform functions operating on basic types to functions operating
-  on option versions of these types.
-* See also [Option.sequence](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#sequence)
-  and [Option.match](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.some.html#match)
 
 Here's an example:
 
@@ -176,6 +167,18 @@ if (opt.isSome()) {
 
 Thanks to this, you can consider uses of `getOrThrow` to be dangerous, and if you
 use only `get` and typescript, you have one more guarantee that your code is crash-safe.
+
+Some more advanced `Option` combinators:
+
+* [Option.flatMap](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#flatmap)
+  => applied to an Option, takes a function which transforms
+  the value contained in the option, and returns a new option.
+* [Option.liftA2](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#lifta2)
+  and [Option.liftAp](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#liftap)
+  allow to transform functions operating on basic types to functions operating
+  on option versions of these types.
+* See also [Option.sequence](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.optionstatic.html#sequence)
+  and [Option.match](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.some.html#match)
 
 ## Vector
 
