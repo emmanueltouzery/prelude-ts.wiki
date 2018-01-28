@@ -341,16 +341,16 @@ It's possible to 'lift' functions into [Function1](http://emmanueltouzery.github
 up to Function5, which gives us some extra helpers. For instance:
 
 ```typescript
-const combined = Function.lift1(x=>x+2).andThen(x=>x*3)
+const combined = Function1.of(x=>x+2).andThen(x=>x*3)
 combined(6); // => 24
 ```
 
-The name `lift1` says we want to lift a function taking one parameter.
+The name `Function1` says we want to encapsulate a function taking one parameter.
 
 There are more helpers for functions taking more than one parameter, for instance:
 
 ```typescript
-const plus5 = Function.lift2((x,y)=>x+y).apply1(5);
+const plus5 = Function2.of((x,y)=>x+y).apply1(5);
 plus5(1); // => 6
 ```
 
@@ -368,7 +368,7 @@ Predicates are functions taking a single parameter and returning a boolean.
 Let's check some helpers offered by _prelude.ts_:
 
 ```typescript
-const check = Predicates.lift(x => x > 10).and(x => x < 20);
+const check = Predicate.of(x => x > 10).and(x => x < 20);
 check(12); // => true
 check(21); // => false
 ```
@@ -380,10 +380,70 @@ Finally we also have higher-level functions to build and combine predicates.
 A few examples:
 
 ```typescript
-Vector.of(1,2,3,4,5).filter(Predicates.isIn([2,3]).negate()) // Vector(1, 4, 5)
+Vector.of(1,2,3,4,5).filter(Predicate.isIn([2,3]).negate()) // Vector(1, 4, 5)
 
-Vector.of(1,2,3,4,5).filter(Predicates.anyOf(Predicates.equals(5), x=>x<3)) // Vector(1, 2, 5)
+Vector.of(1,2,3,4,5).filter(Predicate.anyOf(Predicate.equals(5), x=>x<3)) // Vector(1, 2, 5)
 ```
+
+# Integration with other systems
+
+## liftOption
+
+It is common to have to deal with systems returning conceptually optional values,
+but not wrapping them in an optional type. Typically these will return `undefined`
+if the value is missing. We can wrap each call with `Option.of`, for instance:
+
+```typescript
+const value = Option.of(_.find(list, 3));
+```
+
+But it quickly gets burdensome. An alternative is to 'lift' the function so it
+is Option-aware:
+
+```typescript
+const myFind = Function2.liftOption(_.find);
+const value = myFind(list, 3); // value is Option<T>
+```
+
+Note that `liftOption` will also catch exceptions and return `Option.none` if one
+is thrown.
+
+## liftEither
+
+`liftOption` allows us to work with exceptions, but doesn't allow us to get hold
+of the contents of the exception that was thrown. We can use `liftEither` for
+that purpose.
+
+Here is a sample of the code we'd like to rewrite in a better way:
+
+```typescript
+let contents = "";
+try {
+ contents = fs.readFileSync(file, 'utf8').toString();
+} catch (err) {
+ console.error("error reading " + file);
+ throw err;
+}
+```
+
+Using `liftEither`, we can write:
+
+```typescript
+const readFile = Function1.liftEither(
+    fname => fs.readFileSync(fname, 'utf8').toString(), {} as Error);
+const contents = readFile(file); // contents is Either<Error,string>
+``**
+
+**NOTE** there is an important behaviour difference between `liftOption` and
+`liftEither`: liftOption will return `None` if the function we wrap returned
+`undefined`. liftEither however will throw!
+Don't use liftEither for side-effecting functions which return undefined on
+success. Rather use the usual javascript `try` control structure for that
+purpose.
+
+Also note: the `{} as Error` is there to assist the typescript type inference.
+You can skip it if you're using javascript, or also when using typescript if you
+instead give the type like when `liftEither<T,L,U>`.
 
 # Infinite streams
 
