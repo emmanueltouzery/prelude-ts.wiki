@@ -150,7 +150,7 @@ we know for sure that there is a value. So it's better to use `Some.get` as
 opposed to `Option.getOrThrow` for instance. Both assert that there is a value,
 but with `get`, since you have a `Some`, you have explicitely checked beforehand.
 
-If you use javascript, you can simply call `get()` and you'll get a runtime 
+If you use javascript, you can simply call `get()` and you'll get a runtime
 failure if the object you had was a `None`. If you use typescript though, the
 language can help you. [isSome](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#issome)
 and [isNone](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#isnone)
@@ -405,14 +405,16 @@ const myFind = Function2.liftOption(_.find);
 const value = myFind(list, 3); // value is Option<T>
 ```
 
-Note that `liftOption` will also catch exceptions and return `Option.none` if one
-is thrown.
+Note that [liftOption](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/function.function1static.html#liftoption)
+will also catch exceptions and return `Option.none` if one
+is thrown. Use Function0, Function1... depending on the arity of the function
+to lift.
 
 ## liftEither
 
 `liftOption` allows us to work with exceptions, but doesn't allow us to get hold
-of the contents of the exception that was thrown. We can use `liftEither` for
-that purpose.
+of the contents of the exception that was thrown. We can use [liftEither](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/function.function1static.html#lifteither)
+for that purpose.
 
 Here is a sample of the code we'd like to rewrite in a better way:
 
@@ -433,6 +435,8 @@ const readFile = Function1.liftEither(
     fname => fs.readFileSync(fname, 'utf8').toString(), {} as Error);
 const contents = readFile(file); // contents is Either<Error,string>
 ```
+ Use Function0, Function1... depending on the arity of the function
+to lift.
 
 **NOTE** there is an important behaviour difference between `liftOption` and
 `liftEither`: liftOption will return `None` if the function we wrap returned
