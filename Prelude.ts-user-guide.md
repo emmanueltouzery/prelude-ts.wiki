@@ -432,7 +432,7 @@ Using `liftEither`, we can write:
 const readFile = Function1.liftEither(
     fname => fs.readFileSync(fname, 'utf8').toString(), {} as Error);
 const contents = readFile(file); // contents is Either<Error,string>
-``**
+```
 
 **NOTE** there is an important behaviour difference between `liftOption` and
 `liftEither`: liftOption will return `None` if the function we wrap returned
