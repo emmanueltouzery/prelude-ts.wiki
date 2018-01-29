@@ -438,6 +438,14 @@ const contents = readFile(file); // contents is Either<Error,string>
  Use Function0, Function1... depending on the arity of the function
 to lift.
 
+Note that if you won't use the function, you can also code the previous
+example as:
+
+```typescript
+const contents = Function0.liftEither(
+    () => fs.readFileSync(file, 'utf8').toString(), {} as Error)();
+```
+
 **NOTE** there is an important behaviour difference between `liftOption` and
 `liftEither`: liftOption will return `None` if the function we wrap returned
 `undefined`. liftEither however will throw!
