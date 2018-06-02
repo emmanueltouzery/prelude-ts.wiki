@@ -387,7 +387,7 @@ Vector.of(1,2,3,4,5).filter(Predicate.anyOf(Predicate.equals(5), x=>x<3)) // Vec
 
 # Integration with other systems
 
-## liftOption
+## undefined and Option
 
 It is common to have to deal with systems returning conceptually optional values,
 but not wrapping them in an optional type. Typically these will return `undefined`
@@ -407,55 +407,54 @@ const value = myFind(list, 3); // value is Option<T>
 
 Note that [liftOption](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/function.function1static.html#liftoption)
 will also catch exceptions and return `Option.none` if one
-is thrown. Use Function0, Function1... depending on the arity of the function
+is thrown. Use `Function0`, `Function1`... depending on the arity of the function
 to lift.
 
-## liftEither
+## Working with exceptions
 
-`liftOption` allows us to work with exceptions, but doesn't allow us to get hold
-of the contents of the exception that was thrown. We can use [liftEither](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/function.function1static.html#lifteither)
-for that purpose.
+Besides `liftOption`, which we covered earlier, we also have [liftEither](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/function.function1static.html#lifteither),
+which lets us get hold of the contents of the exception that was
+thrown.
+
+But if you're mostly interested in exceptions, it's probably more intuitive to
+use [Option.try_](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.optionstatic.html#try_),
+[Option.tryNullable](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.optionstatic.html#trynullable),
+or [Either.try_](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/either.eitherstatic.html#try_).
 
 Here is a sample of the code we'd like to rewrite in a better way:
 
 ```typescript
+import * as fs from "fs";
+
 let contents = "";
 try {
  contents = fs.readFileSync(file, 'utf8').toString();
 } catch (err) {
  console.error("error reading " + file);
- throw err;
 }
 ```
 
-Using `liftEither`, we can write:
+Using `Either.try_`, we can write:
 
 ```typescript
-const readFile = Function1.liftEither(
-    fname => fs.readFileSync(fname, 'utf8').toString(), {} as Error);
-const contents = readFile(file); // contents is Either<Error,string>
-```
- Use Function0, Function1... depending on the arity of the function
-to lift.
+import * as fs from "fs";
 
-Note that if you won't use the function, you can also code the previous
-example as:
-
-```typescript
-const contents = Function0.liftEither(
-    () => fs.readFileSync(file, 'utf8').toString(), {} as Error)();
+// contents is Either<Error,string>
+const contents = Either
+    .try_(() => fs.readFileSync(file, 'utf8').toString(), {} as Error)
+    .ifLeft(err => console.error("error reading " + file));
 ```
 
-**NOTE** there is an important behaviour difference between `liftOption` and
-`liftEither`: liftOption will return `None` if the function we wrap returned
-`undefined`. liftEither however will throw!
-Don't use liftEither for side-effecting functions which return undefined on
-success. Rather use the usual javascript `try` control structure for that
-purpose.
+You can use `contents.getOrElse("")` to get a string as in the `try` example.
+
+Don't use `liftEither` or `Either.try_` for side-effecting functions which
+return undefined on success. These functions will throw if the function
+returns undefined. Rather use the usual javascript `try` control
+structure for that purpose.
 
 Also note: the `{} as Error` is there to assist the typescript type inference.
 You can skip it if you're using javascript, or also when using typescript if you
-instead give the type like when `liftEither<T,L,U>`.
+instead give the type using `try_<L,R>`.
 
 # Infinite streams
 
