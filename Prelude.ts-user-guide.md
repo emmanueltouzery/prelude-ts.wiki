@@ -440,8 +440,8 @@ Using `Either.try_`, we can write:
 import * as fs from "fs";
 
 // contents is Either<Error,string>
-const contents = Either
-    .try_(() => fs.readFileSync(file, 'utf8').toString(), {} as Error)
+const contents = 
+    Either.try_(() => fs.readFileSync(file, 'utf8').toString(), {} as Error)
     .ifLeft(err => console.error("error reading " + file));
 ```
 
