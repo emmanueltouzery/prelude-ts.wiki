@@ -354,11 +354,11 @@ const plus5 = Function2.of((x,y)=>x+y).apply1(5);
 plus5(1); // => 6
 ```
 
-[Partial application](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function2.html#apply1)
+[Partial application](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function.function2.html#apply1)
 allows you to apply part of the parameters of a function, getting back  a new
 function which will accept the remaining ones. It can be especially helpful when
 using [map](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/vector.html#map),
-[andThen](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function2.html#andthen),
+[andThen](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function.function2.html#andthen),
 or other higher-order functions which operate on functions of one parameter.
 
 ## Predicates
