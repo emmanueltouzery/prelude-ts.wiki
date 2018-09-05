@@ -336,8 +336,8 @@ functional programming, so naturally _prelude.ts_ has some helpers related to th
 
 ## Function
 
-It's possible to 'lift' functions into [Function1](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function1.html),
-[Function2](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function2.html)
+It's possible to 'lift' functions into [Function1](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function.function1.html),
+[Function2](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/function.function2.html)
 up to Function5, which gives us some extra helpers. For instance:
 
 ```typescript
