@@ -219,7 +219,7 @@ const liRows = indexContent
 
 ## LinkedList
 
-[LinkedList](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/files/linkedlist.html)
+[LinkedList](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/files/linkedlist.html)
 is a simpler data structure than `Vector`. It is important to understand how it
 works to use it efficiently. Appending in a loop at the end of a linked list is
 a worst-case in terms of performance. `Vector` is a better default if you're unsure
@@ -228,17 +228,17 @@ which to use.
 In general, Vector has a better performance than linkedlist, but there is one
 advantage that linkedlist has: it's possible to express that a linked
 list is not empty, that it contains at least one element.
-A LinkedList is either a [EmptyLinkedList](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.emptylinkedlist.html)
-or a [ConsLinkedList](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html).
+A LinkedList is either a [EmptyLinkedList](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/linkedlist.emptylinkedlist.html)
+or a [ConsLinkedList](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html).
 If you have a `ConsLinkedList` then you know the list contains at least one element.
 
 That also means that several `ConsLinkedList` methods return a `Some` instead
-of an `Option`, for instance [head](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#head)
-and [last](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#last).
-That enables you to use [Some.get](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.some.html#get)
-instead of [Option.getOrThrow](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/option.some.html#getorthrow) for instance.
+of an `Option`, for instance [head](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#head)
+and [last](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#last).
+That enables you to use [Some.get](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#get)
+instead of [Option.getOrThrow](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#getorthrow) for instance.
 
-In addition, [LinkedList.isEmpty](https://github.com/emmanueltouzery/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#isempty)
+In addition, [LinkedList.isEmpty](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/linkedlist.conslinkedlist.html#isempty)
 is a [type guard](https://www.typescriptlang.org/docs/handbook/advanced-types.html#type-guards-and-differentiating-types).
 
 Example:
