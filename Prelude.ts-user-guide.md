@@ -94,7 +94,7 @@ Let's start with the most basic `Control` component: Option.
 
 ## Option
 
-[Option](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.html#map)
+[Option](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/files/option.html)
 expresses the fact that a value may or may not be present. If the value is present,
 we have a [Some](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html),
 otherwise we have a [None](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.none.html).
