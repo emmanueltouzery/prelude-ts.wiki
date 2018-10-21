@@ -498,5 +498,5 @@ Note that this way to get indexes in a list also has a shortcut in _prelude.ts_:
 # And more...
 
 Review the [apidocs](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/globals.html)
-for more, for instance [Either](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/either.html), [Future](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/future.html)
+for more, for instance [Either](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/files/either.html), [Future](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/future.html)
 and more...
