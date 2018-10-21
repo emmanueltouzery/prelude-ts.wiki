@@ -407,8 +407,7 @@ const value = myFind(list, 3); // value is Option<T>
 
 Note that [Option.lift](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.optionstatic.html#lift)
 will also catch exceptions and return `Option.none` if one
-is thrown. Use `Function0`, `Function1`... depending on the arity of the function
-to lift.
+is thrown.
 
 ## Working with exceptions
 
