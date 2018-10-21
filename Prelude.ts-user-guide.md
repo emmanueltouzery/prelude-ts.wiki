@@ -401,18 +401,18 @@ But it quickly gets burdensome. An alternative is to 'lift' the function so it
 is Option-aware:
 
 ```typescript
-const myFind = Function2.liftOption(_.find);
+const myFind = Option.lift(_.find);
 const value = myFind(list, 3); // value is Option<T>
 ```
 
-Note that [liftOption](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/function.function1static.html#liftoption)
+Note that [Option.lift](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.optionstatic.html#lift)
 will also catch exceptions and return `Option.none` if one
 is thrown. Use `Function0`, `Function1`... depending on the arity of the function
 to lift.
 
 ## Working with exceptions
 
-Besides `liftOption`, which we covered earlier, we also have [liftEither](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/function.function1static.html#lifteither),
+Besides `Option.lift`, which we covered earlier, we also have [Either.lift](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/either.eitherstatic.html#lift),
 which lets us get hold of the contents of the exception that was
 thrown.
 
@@ -447,7 +447,7 @@ const contents =
 
 You can use `contents.getOrElse("")` to get a string as in the `try` example.
 
-Don't use `liftEither` or `Either.try_` for side-effecting functions which
+Don't use `Either.lift` or `Either.try_` for side-effecting functions which
 return undefined on success. These functions will throw if the function
 returns undefined. Rather use the usual javascript `try` control
 structure for that purpose.
