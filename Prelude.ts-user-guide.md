@@ -457,7 +457,7 @@ instead give the type using `try_<L,R>`.
 
 # Infinite streams
 
-The [Stream](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/stream.html)
+The [Stream](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/files/stream.html)
 class allows to work with possibly infinite lists, which helps produce some data
 which would have to be obtained through messy loops without it.
 
