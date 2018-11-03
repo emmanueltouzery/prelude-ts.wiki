@@ -112,7 +112,7 @@ The main Option methods are:
   => build an Option containing no value (same as `Option.of(undefined)`)
 * [Option.getOrUndefined](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#getorundefined),
   [getOrElse](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#getorelse),
-  [getOrThrow](http://emmanueltouzery.github.io/prelude.ts/prelude.ts/latest/apidoc/classes/option.some.html#getorthrow),
+  [getOrThrow](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#getorthrow),
   [Some.get](file:///home/emmanuel/home/prelude.ts/latest/apidoc/classes/option.some.html#get)
   => get the value from the option
 * [Option.map](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/option.some.html#map)
