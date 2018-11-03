@@ -373,8 +373,8 @@ check(12); // => true
 check(21); // => false
 ```
 
-we also have [or](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/predicate.html#or)
-and [negate](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/predicate.html#negate).
+we also have [or](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/predicate.predicate-1.html#or)
+and [negate](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/interfaces/predicate.predicate-1.html#negate).
 
 Finally we also have higher-level functions to build and combine predicates.
 A few examples:
