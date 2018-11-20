@@ -1,6 +1,6 @@
 # Equality helpers
 
-prelude.ts offers some helper functions to implement the `equals` and
+prelude-ts offers some helper functions to implement the `equals` and
 `hashCode` functions for your own objects:
 [fieldsHashCode](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/files/comparison.html#fieldshashcode)
 and [areEqual](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/files/comparison.html#areequal).
