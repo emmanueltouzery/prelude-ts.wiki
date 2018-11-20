@@ -1,0 +1,1 @@
+The user-guide has moved. **[Go to the new page](https://github.com/emmanueltouzery/prelude-ts/wiki/Prelude%E2%88%92ts-user-guide).**
