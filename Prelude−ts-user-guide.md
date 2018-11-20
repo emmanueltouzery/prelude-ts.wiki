@@ -1,6 +1,6 @@
 # Core FP principles
 
-Prelude.ts aims to provide the basic functional programming (FP) constructs for a
+Prelude-ts aims to provide the basic functional programming (FP) constructs for a
 typescript or javascript environment. Let's first review the core FP principles
 and why they're useful.
 
@@ -77,9 +77,9 @@ const value = items
 # Explicitness
 
 Explicit handling of state is an important aspect of FP. It's seen for instance
-in the fold functions in _prelude.ts_.
+in the fold functions in _prelude-ts_.
 
-# Prelude.ts
+# Prelude-ts
 
 The library can be divided in three main parts:
 
@@ -189,7 +189,7 @@ to contain a single type of data (only numbers, only strings, only customers,..)
 We can build vectors from individual values: `Vector.of(1,2,3)`, from a JS
 iterable (like an array): `Vector.ofIterable([1,2,3])`. And we can get back
 a JS array from a vector using `toArray()`. In addition a vector is already
-by itself a JS iterable, so you can use `for .. of` on _prelude.ts_ vectors.
+by itself a JS iterable, so you can use `for .. of` on _prelude-ts_ vectors.
 
 Vectors are immutable, but they still have reasonable performance because
 they are [persistent](https://en.wikipedia.org/wiki/Persistent_data_structure)
@@ -259,17 +259,17 @@ So, `1 === 1` is true. But `[1] === [1]` is not, and neither `{a:1} === {a:1}`.
 This poses problems for collections, because if you have a `Set`, you don't
 want duplicate elements because of this limited definition of equality.
 
-For that reason, _prelude.ts_ encourages you to define for your non-primitive types
+For that reason, _prelude-ts_ encourages you to define for your non-primitive types
 methods `equals(other: any): boolean` and `hashCode(): number` (the same
 methods that [immutable.js uses](https://facebook.github.io/immutable-js/docs/#/ValueObject)).
 With these methods, structural equality is achievable, and indeed
 `Vector.of(1,2,3).equals(Vector.of(1,2,3))` is `true`. However this can only
 work if the values you put in collections have themselves properly defined equality
-([see how prelude.ts can help](https://github.com/emmanueltouzery/prelude.ts/wiki/Equality)).
+([see how prelude-ts can help](https://github.com/emmanueltouzery/prelude.ts/wiki/Equality)).
 If these values don't have structural equality, then we can get no better than
 `===` behavior.
 
-_prelude.ts_ attempts to assist the programmer with this; it tries to encourage
+_prelude-ts_ attempts to assist the programmer with this; it tries to encourage
 the developer to do the right thing. First, it'll refuse types without obviously properly
 defined equality in Sets and in Maps keys, so `HashSet.of([1])`,
 or `Vector.of([1]).equals(Vector.of([2]))` will not compile.
@@ -279,7 +279,7 @@ For both of these, you get (a longer version of) this message:
       Property 'equals' is missing in type 'number[]'.
 
 But in some less obvious cases, we can't detect the issue at compile-time, so
-_prelude.ts_ will reject the code at runtime; for instance if you call
+_prelude-ts_ will reject the code at runtime; for instance if you call
 `HashSet.of(Vector.of([1]))` you'll get an exception at runtime:
 
     Error building a HashSet: element doesn't support true equality: Vector([1])
@@ -291,7 +291,7 @@ _prelude.ts_ will reject the code at runtime; for instance if you call
 With properly defined equality, we can talk about Sets. Sets are like lists
 which can only hold a single value once (eg `Set(1,2,3)` is possible, but
 `Set(1,1)` is not valid), are unordered and indexed by the elements
-themselves. _Prelude.ts_ offers [HashSet](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/hashset.html)
+themselves. _Prelude-ts_ offers [HashSet](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/hashset.html)
 for that purpose. It is also immutable, and the [HAMT algorithm](http://en.wikipedia.org/wiki/Hash_array_mapped_trie)
 and the fact it's [persistent](https://en.wikipedia.org/wiki/Persistent_data_structure)
 ensures its performance is still adequate.
@@ -332,7 +332,7 @@ Important methods:
 # Functions
 
 Working with functions and combining functions is bread and butter of
-functional programming, so naturally _prelude.ts_ has some helpers related to that.
+functional programming, so naturally _prelude-ts_ has some helpers related to that.
 
 ## Function
 
@@ -365,7 +365,7 @@ or other higher-order functions which operate on functions of one parameter.
 
 Predicates are functions taking a single parameter and returning a boolean.
 
-Let's check some helpers offered by _prelude.ts_:
+Let's check some helpers offered by _prelude-ts_:
 
 ```typescript
 const check = Predicate.of(x => x > 10).and(x => x < 20);
@@ -491,7 +491,7 @@ Vector.of("a","b","c").zip(Stream.iterate(0,x=>x+1))
 // => Vector.of(["a",0],["b",1],["c",2])
 ```
 
-Note that this way to get indexes in a list also has a shortcut in _prelude.ts_:
+Note that this way to get indexes in a list also has a shortcut in _prelude-ts_:
 [Vector.zipWithIndex](http://emmanueltouzery.github.io/prelude.ts/latest/apidoc/classes/vector.html#zipwithindex).
 
 
